@@ -9,8 +9,10 @@
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/hero-title.js" defer></script>
+    <script src="js/footprint-data.js" defer></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <!-- 本地 ECharts，避免离线或 CDN 不可用时地图失效 -->
+    <script src="js/vendor/echarts-5.4.3.min.js"></script>
     <script src="maps/china.json"></script>
     <script src="maps/world.json"></script>
 
@@ -54,12 +56,13 @@
         <div class="container">
             <div class="hero-content">
                 <div class="hero-title-wrap">
-                    <h1 class="hero-title">谭燃 (Ryan TAN)</h1>
+                    <h1 class="hero-title"><a href="index.html" aria-label="返回谭燃主页">谭燃 (Ryan TAN)</a></h1>
                 </div>
                 <nav class="nav">
                     <ul>
-                        <li><a href="index.html">相册</a></li>
-                        <li><a href="foot.html" class="active">足迹</a></li>
+                        <li><a href="index.html">主页</a></li>
+                        <li><a href="photo.html">相册</a></li>
+                        <li><a href="foot.html" class="active" aria-current="page">足迹</a></li>
                     </ul>
                 </nav>
             </div>
@@ -100,11 +103,8 @@
 
             var currentMap = 'china';
 
-            // 已走过城市配置：新增足迹时在对应省份里加城市名即可
-            var visitedCityMap = {
-                '山东省': ['济南市', '德州市', '泰安市', '济宁市', '日照市', '聊城市'],
-                '河北省': ['秦皇岛市']
-            };
+            // 与首页共用足迹数据，新增城市时维护 js/footprint-data.js 即可。
+            var visitedCityMap = window.visitedCityMap || {};
 
             function buildVisitedCityData(provinceName, geoData) {
                 var featureNames = {};

@@ -1,45 +1,119 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="index-page">
+<html lang="zh-CN" class="home-page">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="谭燃 Ryan Tan 的个人主页，记录成长点滴">
-    <title>谭燃 Ryan Tan</title>
+    <meta name="description" content="谭燃的个人主页，天一路幼儿园的学龄前儿童">
+    <title>主页 - 谭燃 Ryan Tan</title>
     <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="favicon.ico">
     <link rel="stylesheet" href="css/style.css">
-    <!-- 提前请求相册数据，与样式、脚本并行下载 -->
-    <link rel="preload" href="journal-data.json" as="fetch" crossorigin="anonymous">
     <script src="js/hero-title.js" defer></script>
+    <script src="js/home-content.js" defer></script>
 </head>
-<body class="index-page">
+<body class="home-page">
     <header class="hero">
         <div class="container">
             <div class="hero-content">
                 <div class="hero-title-wrap">
                     <h1 class="hero-title">谭燃 (Ryan TAN)</h1>
                 </div>
-                <nav class="nav">
+                <nav class="nav" aria-label="主导航">
                     <ul>
-                        <li><a href="index.html" class="active">相册</a></li>
+                        <li><a href="index.html" class="active" aria-current="page">主页</a></li>
+                        <li><a href="photo.html">相册</a></li>
                         <li><a href="foot.html">足迹</a></li>
                     </ul>
                 </nav>
             </div>
         </div>
     </header>
-    
-    <main>
-        <section id="journal" class="journal-section">
-            <div class="container">
-                <h2 class="section-title"></h2>
-                <div class="journal-container" id="journal-container">
-                    <!-- 动态生成的日记内容 -->
+
+    <main class="profile-section">
+        <div class="container">
+            <section class="profile-card" aria-labelledby="profile-name">
+                <div class="profile-copy">
+                    <h2 id="profile-name" class="profile-name">谭燃</h2>
+                    <div class="profile-role">
+                        <span class="profile-greeting">你好，很高兴认识你</span>
+                        <span class="profile-role-text">我是天一路幼儿园的学龄前儿童。</span>
+                    </div>
+                    <div class="profile-links" aria-label="浏览谭燃的成长记录">
+                        <a href="photo.html">看看相册 <span aria-hidden="true">→</span></a>
+                        <a href="foot.html">走走足迹 <span aria-hidden="true">→</span></a>
+                    </div>
                 </div>
-            </div>
-        </section>
+                <div class="profile-avatar-wrap">
+                    <img class="profile-avatar"
+                         src="photos/20260801-1.JPG"
+                         alt="谭燃戴帽子的头像"
+                         width="1920"
+                         height="1277"
+                         fetchpriority="high">
+                </div>
+            </section>
+
+            <section class="home-highlights" aria-label="谭燃的成长日常">
+                <article class="highlight-card recent-card">
+                    <div class="highlight-heading">
+                        <div>
+                            <h2>最新成长</h2>
+                        </div>
+                        <a href="photo.html">全部相册 <span aria-hidden="true">→</span></a>
+                    </div>
+                    <a class="recent-entry" id="recent-entry" href="photo.html">
+                        <div class="recent-photo-wrap">
+                            <img id="recent-photo" class="recent-photo" alt="谭燃最近的成长照片" loading="eager" decoding="async" hidden>
+                        </div>
+                        <div class="recent-copy">
+                            <time id="recent-date">成长记录</time>
+                            <h3 id="recent-title">正在加载最新记录…</h3>
+                            <p>打开相册，更多成长瞬间</p>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="highlight-card footprint-card">
+                    <div class="highlight-heading">
+                        <div>
+                            <h2>去过的地方</h2>
+                        </div>
+                        <a href="foot.html">看看地图 <span aria-hidden="true">→</span></a>
+                    </div>
+                    <!-- 初始显示 0；修改 data-count 即可设置滚轮动画的最终数字。 -->
+                    <div class="footprint-stats" aria-label="足迹统计">
+                        <div class="footprint-stat">
+                            <strong id="country-count" data-count="1">0</strong>
+                            <span>个国家</span>
+                        </div>
+                        <div class="footprint-stat">
+                            <strong id="province-count" data-count="2">0</strong>
+                            <span>个省份</span>
+                        </div>
+                        <div class="footprint-stat">
+                            <strong id="city-count" data-count="7">0</strong>
+                            <span>个城市</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="highlight-card hobby-card">
+                    <div class="highlight-heading">
+                        <div>
+                            <h2>我的爱好</h2>
+                        </div>
+                    </div>
+                    <ul class="hobby-list">
+                        <li><span aria-hidden="true">🚗</span>汽车</li>
+                        <li><span aria-hidden="true">🎨</span>做手工</li>
+                        <li><span aria-hidden="true">🛴</span>滑板车</li>
+                        <li><span aria-hidden="true">🧩</span>拼图</li>
+                    </ul>
+                </article>
+            </section>
+        </div>
     </main>
-    
+
     <footer>
         <div class="container">
             <div class="footer-bottom">
@@ -47,421 +121,5 @@
             </div>
         </div>
     </footer>
-    
-    <!-- 照片放大模态框 -->
-    <div id="photo-modal" class="modal" aria-hidden="true">
-        <div class="modal-content">
-            <img id="modal-img" src="" alt="">
-        </div>
-    </div>
-    
-    <script>
-        // 每批最多渲染的日记条数，同时限制每批创建的照片 DOM 数量
-        const BATCH_SIZE = 30;
-        const MAX_IMAGES_PER_BATCH = 200;
-
-        // 缩略图目录。当前留空，继续使用原图；
-        // 生成对应缩略图后，可改为 'thumbs/'，例如 photos/a.jpg -> thumbs/a.jpg
-        const THUMB_DIR = '';
-
-        function escapeHtml(value) {
-            return String(value ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        // 仅接受本网站数据使用的 YYYY-MM-DD / YYYY/MM/DD 日期格式
-        function normalizeDate(value) {
-            if (typeof value !== 'string' && typeof value !== 'number') return null;
-
-            const parts = String(value).trim().split(/[/-]/);
-            if (parts.length !== 3) return null;
-
-            const [year, month, day] = parts;
-            if (!/^\d{4}$/.test(year) ||
-                !/^\d{1,2}$/.test(month) ||
-                !/^\d{1,2}$/.test(day)) return null;
-
-            const y = Number(year);
-            const m = Number(month);
-            const d = Number(day);
-            const date = new Date(Date.UTC(y, m - 1, d));
-
-            if (date.getUTCFullYear() !== y ||
-                date.getUTCMonth() !== m - 1 ||
-                date.getUTCDate() !== d) return null;
-
-            return `${year}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        }
-
-        // 兼容现有 journal-data.json：photos 数组，以及历史单张 photo 字段
-        // 每张照片可以是路径字符串，也可以是 { src, thumb } 对象
-        function getItemPhotos(item) {
-            const raw = item.photo
-                ? [item.photo]
-                : (Array.isArray(item.photos) ? item.photos : []);
-
-            return raw.map(photo => {
-                if (typeof photo === 'string' && photo.trim()) {
-                    return { src: photo.trim(), thumb: null };
-                }
-                if (photo && typeof photo === 'object' &&
-                    typeof photo.src === 'string' && photo.src.trim()) {
-                    return {
-                        src: photo.src.trim(),
-                        thumb: typeof photo.thumb === 'string' && photo.thumb.trim()
-                            ? photo.thumb.trim()
-                            : null
-                    };
-                }
-                return null;
-            }).filter(Boolean);
-        }
-
-        function getThumbnailPath(photo) {
-            if (photo.thumb) return photo.thumb;
-            if (!THUMB_DIR) return photo.src;
-            return photo.src.replace(/^photos\//, THUMB_DIR);
-        }
-
-        function loadJournalData() {
-            fetch('journal-data.json')
-                .then(response => {
-                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                    return response.json();
-                })
-                .then(data => {
-                    if (!Array.isArray(data)) {
-                        throw new Error('日记数据格式错误：顶层数据必须是数组');
-                    }
-
-                    const validItems = data.filter(item =>
-                        item &&
-                        typeof item === 'object' &&
-                        normalizeDate(item.date)
-                    );
-
-                    validItems.sort((a, b) =>
-                        normalizeDate(b.date).localeCompare(normalizeDate(a.date))
-                    );
-
-                    window.journalData = validItems;
-                    progressiveLoad(validItems);
-                })
-                .catch(error => {
-                    console.error('加载日记数据失败:', error);
-                    const container = document.getElementById('journal-container');
-                    container.textContent = '相册加载失败，请刷新页面重试。';
-                });
-        }
-
-        // 按日记条数和照片数量双重控制每批 DOM 创建量
-        function progressiveLoad(items) {
-            const container = document.getElementById('journal-container');
-            container.replaceChildren();
-
-            let nextIndex = 0;
-            let batchObserver = null;
-
-            function renderNextBatch() {
-                const fragment = document.createDocumentFragment();
-                const renderedItems = [];
-                let imageCount = 0;
-
-                while (nextIndex < items.length &&
-                    renderedItems.length < BATCH_SIZE) {
-                    const item = items[nextIndex];
-                    const itemImageCount = getItemPhotos(item).length;
-
-                    // 至少允许一条日记进入本批，避免单条记录照片较多时无法前进
-                    if (renderedItems.length > 0 &&
-                        imageCount + itemImageCount > MAX_IMAGES_PER_BATCH) {
-                        break;
-                    }
-
-                    const element = renderJournalItem(item);
-                    fragment.appendChild(element);
-                    renderedItems.push(element);
-                    imageCount += itemImageCount;
-                    nextIndex++;
-                }
-
-                container.appendChild(fragment);
-
-                renderedItems.forEach(element => {
-                    lazyLoadImages(element);
-                    revealOnScroll(element);
-                });
-
-                return renderedItems.length;
-            }
-
-            // 旧浏览器降级：仍然分批追加，避免一次性创建全部日记 DOM
-            if (!('IntersectionObserver' in window)) {
-                const fallbackRender = () => {
-                    if (nextIndex >= items.length) return;
-                    renderNextBatch();
-                    if (nextIndex < items.length) {
-                        window.setTimeout(fallbackRender, 0);
-                    }
-                };
-                fallbackRender();
-                return;
-            }
-
-            const sentinel = document.querySelector('footer');
-            batchObserver = new IntersectionObserver(entries => {
-                if (!entries.some(entry => entry.isIntersecting)) return;
-
-                batchObserver.unobserve(sentinel);
-                renderNextBatch();
-
-                if (nextIndex < items.length) {
-                    requestAnimationFrame(() => batchObserver.observe(sentinel));
-                } else {
-                    batchObserver.disconnect();
-                }
-            }, { rootMargin: '0px 0px 1000px 0px' });
-
-            renderNextBatch();
-
-            if (nextIndex < items.length) {
-                batchObserver.observe(sentinel);
-            } else {
-                batchObserver.disconnect();
-            }
-        }
-
-        function photoHTML(photo, title) {
-            const thumbnail = getThumbnailPath(photo);
-            const safeTitle = title || '相册照片';
-
-            return `
-                <div class="gallery-item"
-                     role="button"
-                     tabindex="0"
-                     aria-label="查看照片：${escapeHtml(safeTitle)}"
-                     data-src="${escapeHtml(photo.src)}"
-                     data-alt="${escapeHtml(safeTitle)}">
-                    <img data-src="${escapeHtml(thumbnail)}"
-                         alt="${escapeHtml(safeTitle)}"
-                         class="lazy-load"
-                         loading="lazy"
-                         decoding="async">
-                </div>
-            `;
-        }
-
-        function renderJournalItem(item) {
-            const journalItem = document.createElement('div');
-            const photos = getItemPhotos(item);
-            const title = typeof item.title === 'string' ? item.title : '';
-            let itemClass = 'journal-item';
-
-            if (photos.length === 6) {
-                itemClass += ' journal-item-wide-6';
-            } else if (photos.length === 4) {
-                itemClass += ' journal-item-wide-4';
-            } else if (photos.length === 3) {
-                itemClass += ' journal-item-wide-3';
-            } else if (photos.length === 2) {
-                itemClass += ' journal-item-wide-2';
-            }
-
-            journalItem.className = itemClass;
-
-            const [year, month] = normalizeDate(item.date).split('-');
-            const formattedDate = `${month}/${year}`;
-
-            const dateHTML = `
-                <div class="journal-header">
-                    <div class="journal-date">${formattedDate}</div>
-                </div>
-            `;
-
-            const contentHTML = `
-                <div class="journal-content">
-                    <p>${escapeHtml(title)}</p>
-                </div>
-            `;
-
-            const photosHTML = photos.length
-                ? `<div class="journal-gallery">${photos.map(photo => photoHTML(photo, title)).join('')}</div>`
-                : '';
-
-            journalItem.innerHTML = dateHTML + contentHTML + photosHTML;
-            return journalItem;
-        }
-
-        // 图片成功加载后才添加 loaded；缩略图失败时回退原图
-        function loadImage(img) {
-            const galleryItem = img.closest('.gallery-item');
-            const original = galleryItem ? galleryItem.dataset.src : '';
-            const thumbnail = img.dataset.src;
-
-            img.onload = () => {
-                img.classList.add('loaded');
-                img.classList.remove('image-error');
-            };
-
-            img.onerror = () => {
-                if (original && thumbnail !== original && img.dataset.fallback !== '1') {
-                    img.dataset.fallback = '1';
-                    img.src = original;
-                } else {
-                    img.classList.add('image-error');
-                    img.alt = '照片加载失败';
-                }
-            };
-
-            img.src = thumbnail;
-            img.classList.remove('lazy-load');
-        }
-
-        const imageObserver = 'IntersectionObserver' in window
-            ? new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        observer.unobserve(entry.target);
-                        loadImage(entry.target);
-                    }
-                });
-            }, { rootMargin: '300px 0px' })
-            : null;
-
-        function lazyLoadImages(root) {
-            root.querySelectorAll('.lazy-load').forEach(img => {
-                if (imageObserver) {
-                    imageObserver.observe(img);
-                } else {
-                    loadImage(img);
-                }
-            });
-        }
-
-        // 日记卡片进入视口时显示
-        const revealObserver = 'IntersectionObserver' in window
-            ? new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, {
-                threshold: 0.1,
-                rootMargin: '0px 0px -10% 0px'
-            })
-            : null;
-
-        function revealOnScroll(element) {
-            if (revealObserver) {
-                revealObserver.observe(element);
-            } else {
-                element.classList.add('visible');
-            }
-        }
-
-        let lastFocusedGalleryItem = null;
-
-        function openPhotoModal(src, alt, preview, trigger) {
-            const modal = document.getElementById('photo-modal');
-            const modalImg = document.getElementById('modal-img');
-
-            lastFocusedGalleryItem = trigger || document.activeElement;
-            modalImg.alt = alt || '照片预览';
-            modalImg.dataset.full = src;
-
-            if (preview && preview !== src) {
-                modalImg.src = preview;
-                const fullImage = new Image();
-
-                fullImage.onload = () => {
-                    if (modalImg.dataset.full === src &&
-                        modal.classList.contains('show')) {
-                        modalImg.src = src;
-                    }
-                };
-                fullImage.src = src;
-            } else {
-                modalImg.src = src;
-            }
-
-            modal.classList.add('show');
-            modal.setAttribute('aria-hidden', 'false');
-            modal.setAttribute('role', 'dialog');
-            modal.setAttribute('aria-modal', 'true');
-            modal.setAttribute('aria-label', '照片预览');
-            modal.setAttribute('tabindex', '-1');
-            document.documentElement.classList.add('modal-open');
-            modal.focus();
-        }
-
-        function closePhotoModal() {
-            const modal = document.getElementById('photo-modal');
-            const modalImg = document.getElementById('modal-img');
-
-            modal.classList.remove('show');
-            modal.setAttribute('aria-hidden', 'true');
-            document.documentElement.classList.remove('modal-open');
-            delete modalImg.dataset.full;
-            modalImg.removeAttribute('src');
-
-            if (lastFocusedGalleryItem && lastFocusedGalleryItem.isConnected) {
-                lastFocusedGalleryItem.focus();
-            }
-            lastFocusedGalleryItem = null;
-        }
-
-        function setupPhotoModal() {
-            const modal = document.getElementById('photo-modal');
-            const journalContainer = document.getElementById('journal-container');
-
-            function activateGalleryItem(item) {
-                const img = item.querySelector('img');
-                const preview = img && img.complete && img.naturalWidth
-                    ? img.currentSrc || img.src
-                    : '';
-                openPhotoModal(item.dataset.src, item.dataset.alt, preview, item);
-            }
-
-            // 事件委托：整个相册只注册一组监听器
-            journalContainer.addEventListener('click', event => {
-                const item = event.target.closest('.gallery-item');
-                if (!item || !journalContainer.contains(item)) return;
-                activateGalleryItem(item);
-            });
-
-            // 支持键盘 Enter / Space 打开照片
-            journalContainer.addEventListener('keydown', event => {
-                const item = event.target.closest('.gallery-item');
-                if (!item || !journalContainer.contains(item)) return;
-
-                if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    activateGalleryItem(item);
-                }
-            });
-
-            // 点击遮罩层关闭；点击照片内容不关闭
-            modal.addEventListener('click', event => {
-                if (event.target === modal) closePhotoModal();
-            });
-
-            document.addEventListener('keydown', event => {
-                if (event.key === 'Escape' && modal.classList.contains('show')) {
-                    closePhotoModal();
-                }
-            });
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            loadJournalData();
-            setupPhotoModal();
-        });
-    </script>
 </body>
 </html>
